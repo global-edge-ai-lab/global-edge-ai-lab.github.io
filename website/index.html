@@ -567,6 +567,22 @@ html{scroll-behavior:smooth;scroll-padding-top:76px}
 .site a.launch-reg{display:flex;justify-content:center;align-items:center;gap:8px;width:100%;margin-top:14px;min-height:44px;padding:10px 20px;border-radius:6px;background:#F6DA6B;color:#081114;font-weight:800;font-size:.92rem;text-decoration:none;box-shadow:0 0 0 1px rgba(246,218,107,.6),0 0 24px -4px rgba(246,218,107,.55);transition:background .25s ease,box-shadow .25s ease}
 .site a.launch-reg:hover{background:#FFE48A;color:#081114;box-shadow:0 0 0 1px #FFE48A,0 0 32px -2px rgba(246,218,107,.8)}
 .launch-band > div:last-child{display:flex;flex-direction:column;align-items:stretch;min-width:0}
+/* ===== Launch agenda ===== */
+.launch-more-panel .launch-sub a,.launch-more-panel p a{color:#F6DA6B}
+.agenda{grid-column:1 / -1;padding:22px 26px;border-radius:10px;background:rgba(5,12,14,.9);border:1px solid rgba(127,227,232,.16)}
+.agenda h3{margin-bottom:.4em}
+.launch-card .agenda-intro{margin:0 0 18px;color:#C2CFCC;font-size:.92rem}
+.agenda-list{list-style:none;margin:0;padding:0;display:grid;gap:0}
+.agenda-list > li{display:grid;grid-template-columns:132px minmax(0,1fr);gap:20px;padding:14px 0;border-bottom:1px solid rgba(127,227,232,.1)}
+.agenda-list > li:last-child{border-bottom:0}
+.agenda-list time{font-family:var(--mono);font-size:.8rem;letter-spacing:.04em;color:#7FE3E8;padding-top:2px}
+.agenda-list b{display:block;color:#fff;font-size:1rem}
+.ag-who{display:block;margin-top:2px;font-family:var(--mono);font-size:.7rem;letter-spacing:.1em;text-transform:uppercase;color:#F6DA6B}
+.launch-card .agenda-list p{margin:6px 0 0;font-size:.9rem;color:#D3DCDA}
+@media (max-width:640px){.agenda{padding:18px 16px}.agenda-list > li{grid-template-columns:1fr;gap:6px}}
+.launch-card .agenda{margin-top:26px}
+.agenda-list > li.ag-break b{color:#B5C3C0;font-weight:600}
+.launch-card .launch-more.ag-more{margin-top:20px}
 </style>
 </head>
 <body>
@@ -937,7 +953,6 @@ html{scroll-behavior:smooth;scroll-padding-top:76px}
           <p class="launch-when">Bangkok · Tuesday 1 December 2026</p>
           <p class="launch-sub">InterContinental Bangkok, co-hosted with the Global Digital Health Forum.</p>
           <p class="launch-mail">Enquiries: <a href="mailto:globaledgeailab@lums.edu.pk">globaledgeailab@lums.edu.pk</a></p>
-          <a class="launch-more" href="launch.html">Read more about the launch →</a>
         </div>
         <div>
           <div class="countdown" id="countdown" aria-live="polite">
@@ -949,6 +964,28 @@ html{scroll-behavior:smooth;scroll-padding-top:76px}
              <a class="launch-reg" href="https://forms.gle/cnRHqcjG2pNB6tgm8" target="_blank" rel="noopener">Register now →</a>
         </div>
       </div>
+                   <div class="agenda" id="agenda">
+            <h3>Agenda · Tuesday 1 December</h3>
+            <p class="agenda-intro">All sessions in Ballroom 01, InterContinental Bangkok; coffee is served in the ballroom foyer. All times are Bangkok time (ICT, UTC+7).</p>
+            <ol class="agenda-list">
+              <li><time>09:00–09:15</time><div><b>Welcome remarks</b><span class="ag-who">Dr. Maryam Mustafa</span><p>Why an edge lab, why the Gates Foundation funds it, and why now.</p></div></li>
+              <li><time>09:15–09:20</time><div><b>Video message from Bill Gates</b></div></li>
+              <li><time>09:20–09:30</time><div><b>Overview of LUMS</b><span class="ag-who">Dr. Walther Schwarzacher, Dean of SBASSE</span><p>LUMS and its research strengths in science and engineering.</p></div></li>
+              <li><time>09:30–10:35</time><div><b>The Lab as one system: the end-to-end pipeline</b><span class="ag-who">Dr. Maryam Mustafa, Dr. Zubair Khalid, Dr. Murtaza Taj, Dr. Agha Ali Raza and Dr. Naveed Anwar Bhatti</span><p>How a model moves through the Lab: testing on real devices, optimisation, certification and field pilots, and the services partners can request.</p></div></li>
+              <li class="ag-break"><time>10:35–11:00</time><div><b>Coffee and networking</b></div></li>
+              <li><time>11:00–11:10</time><div><b>Guest remarks</b><span class="ag-who">Dr. Nitchanund Tantisirivit</span></div></li>
+              <li><time>11:10–11:40</time><div><b>Use cases: the pipeline in practice</b><span class="ag-who">Dr. Maryam Mustafa and Dr. Farah Nadeem</span><p>The health and education anchor use cases walked through the pipeline.</p></div></li>
+              <li><time>11:40–12:40</time><div><b>Nodes</b><span class="ag-who">Africa AI Hubs: Rwanda, Nigeria and Senegal</span><p>The Africa AI Hubs present their priority use cases, followed by a moderated discussion.</p></div></li>
+              <li class="ag-break"><time>12:40–14:10</time><div><b>Lunch and networking</b></div></li>
+              <li><time>14:10–15:40</time><div><b>Discussion groups: “How would this serve you?”</b><span class="ag-who">Lab and Gates Foundation teams</span><p>Six facilitated tables, each anchored to one part of the Lab. Participants choose a table at registration.</p></div></li>
+              <li class="ag-break"><time>15:40–16:10</time><div><b>Coffee</b></div></li>
+              <li><time>16:10–16:40</time><div><b>Live synthesis</b><span class="ag-who">Table hosts and Dr. Maryam Mustafa</span><p>Each table shares its top two or three points.</p></div></li>
+              <li><time>16:40–17:10</time><div><b>Closing: what happens to this feedback</b><span class="ag-who">Dr. Maryam Mustafa and the Gates Foundation</span><p>How today’s input will be used and how participants stay in the loop.</p></div></li>
+              <li><time>17:25–17:40</time><div><b>Cultural performance</b><span class="ag-who">Traditional Thai drums</span></div></li>
+              <li><time>18:10–20:10</time><div><b>Launch dinner</b></div></li>
+            </ol>
+          </div>
+          <a class="launch-more ag-more" href="launch.html">Read more about the launch →</a>
     </div>
     </div>
 
