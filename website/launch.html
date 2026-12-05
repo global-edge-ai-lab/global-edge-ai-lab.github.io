@@ -762,7 +762,6 @@ html{scroll-behavior:smooth;scroll-padding-top:76px}
           <div><b id="cd-m">–</b><small>Minutes</small></div>
         </div>
         <p class="cd-note" id="cd-note">until the launch opens (Bangkok time)</p>
-             <a class="launch-reg" href="https://forms.gle/cnRHqcjG2pNB6tgm8" target="_blank" rel="noopener">Register now →</a>
         </div>
       </div>
 
@@ -851,7 +850,7 @@ html{scroll-behavior:smooth;scroll-padding-top:76px}
   var target=Date.UTC(2026,11,1,2,0,0), box=document.getElementById('countdown');
   var d=document.getElementById('cd-d'),h=document.getElementById('cd-h'),m=document.getElementById('cd-m'),n=document.getElementById('cd-note');
   function tick(){var ms=target-Date.now();
-    if(ms<=0){box.style.display='none';n.textContent='The launch is under way in Bangkok.';return;}
+    if(ms<=0){box.style.display='none';n.textContent='The Lab launched on 1 December 2026.';return;}
     d.textContent=Math.floor(ms/864e5);h.textContent=Math.floor(ms/36e5)%24;m.textContent=Math.floor(ms/6e4)%60;}
   if(box){tick();setInterval(tick,30000);}
   var lt=document.getElementById('launch-toggle'),lp=document.getElementById('launch-details');
