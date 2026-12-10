@@ -551,7 +551,7 @@ a{color:#127480}a:hover{color:#0D5961}
 .page-sec h1{color:#fff;margin:0 0 .4em}
 .launch-page .launch-card{margin:0;animation:none}
 .launch-page .launch-more-panel{animation:none}
-.launch-page .launch-card .holo-title{font-size:clamp(2rem,4vw,2.8rem)}
+.launch-page .launch-card .holo-title{font-size:clamp(1.75rem,3.2vw,2.3rem)}
 /* ===== Launch agenda ===== */
 .launch-more-panel .launch-sub a,.launch-more-panel p a{color:#F6DA6B}
 .agenda{grid-column:1 / -1;padding:22px 26px;border-radius:10px;background:rgba(5,12,14,.9);border:1px solid rgba(127,227,232,.16)}
@@ -591,6 +591,48 @@ html{scroll-behavior:smooth;scroll-padding-top:76px}
 .site a.launch-reg{display:flex;justify-content:center;align-items:center;gap:8px;width:100%;margin-top:14px;min-height:44px;padding:10px 20px;border-radius:6px;background:#F6DA6B;color:#081114;font-weight:800;font-size:.92rem;text-decoration:none;box-shadow:0 0 0 1px rgba(246,218,107,.6),0 0 24px -4px rgba(246,218,107,.55);transition:background .25s ease,box-shadow .25s ease}
 .site a.launch-reg:hover{background:#FFE48A;color:#081114;box-shadow:0 0 0 1px #FFE48A,0 0 32px -2px rgba(246,218,107,.8)}
 .launch-band > div:last-child{display:flex;flex-direction:column;align-items:stretch;min-width:0}
+
+/* ===== Post-launch: story text + key-visual slideshow ===== */
+.lp-story{grid-column:1 / -1;max-width:780px}
+.lp-story p{margin:0 0 1em;font-size:1rem;line-height:1.7;color:#D3DCDA;text-wrap:pretty}
+.lp-story p:last-child{margin-bottom:0;color:#F6DA6B;font-weight:600}
+.launch-kv.kv-show{overflow:visible;box-shadow:none;border-radius:0}
+.kv-frame{position:relative;aspect-ratio:16/9;overflow:hidden;border-radius:10px;background:#081114;box-shadow:0 0 0 1px rgba(127,227,232,.3),0 0 30px -8px rgba(31,160,174,.6)}
+.launch-kv .kv-img{position:absolute;inset:0;width:100%;height:100%;aspect-ratio:auto;object-fit:cover;opacity:0;animation:kvshow 36s linear infinite;animation-delay:calc(var(--i) * 6s - 36s)}
+@keyframes kvshow{0%{opacity:1;transform:scale(1.05)}16.6%{opacity:1;transform:scale(1)}16.7%,100%{opacity:0;transform:scale(1)}}
+.kv-pix{position:absolute;inset:0;z-index:1;display:grid;grid-template-columns:repeat(16,minmax(0,1fr));grid-template-rows:repeat(9,minmax(0,1fr));pointer-events:none}
+.kv-pix i{display:block;margin:-.5px;opacity:0;animation:kvpix 6s linear infinite;animation-delay:var(--r)}
+@keyframes kvpix{0%,6%{opacity:1}10%,88%{opacity:0}92%,100%{opacity:1}}
+.kv-show figcaption{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-top:10px;font-family:var(--mono);font-size:.72rem;letter-spacing:.12em;text-transform:uppercase;color:#C2CFCC}
+.kv-dots{display:flex;gap:6px}.kv-dots i{display:block;width:18px;height:3px;border-radius:2px;background:rgba(127,227,232,.2);animation:kvdot 36s linear infinite;animation-delay:calc(var(--i) * 6s - 36s)}
+@keyframes kvdot{0%,16.6%{background:#7FE3E8;box-shadow:0 0 8px rgba(127,227,232,.8)}16.7%,100%{background:rgba(127,227,232,.2);box-shadow:none}}
+@media (prefers-reduced-motion:reduce){.kv-pix{display:none}.launch-kv .kv-img{animation:none}.launch-kv .kv-img:first-child{opacity:1}.kv-dots i{animation:none}}
+
+/* ===== Launch page: single-column card ===== */
+.launch-page .launch-band{grid-template-columns:1fr}
+.launch-page .launch-band > div:last-child{width:auto}
+.launch-page .launch-card .holo-title{text-wrap:balance}
+/* ===== Launch story bullets ===== */
+.lp-story .lp-lead{margin:1.6em 0 .7em;font-weight:700;color:#fff}
+.lp-list{list-style:none;margin:0 0 1.6em;padding:0;display:grid;gap:12px}
+.lp-list li{position:relative;padding:14px 18px 14px 40px;font-size:1rem;line-height:1.65;color:#D3DCDA;background:rgba(10,24,27,.92);border:1px solid rgba(127,227,232,.18);border-radius:8px;text-wrap:pretty}
+.lp-list li::before{content:"";position:absolute;left:18px;top:1.45em;width:7px;height:7px;background:#7FE3E8;box-shadow:0 0 8px rgba(127,227,232,.8)}
+.lp-list li:nth-child(even)::before{background:#F6DA6B;box-shadow:0 0 8px rgba(246,218,107,.7)}
+
+/* ===== Launch photo carousel (under the title) ===== */
+.lp-carousel{grid-column:1 / -1;margin:0;position:relative}
+.lpc-view{overflow-x:auto;scrollbar-width:none;border-radius:10px;outline:none}
+.lpc-view::-webkit-scrollbar{display:none}
+.lpc-view:focus-visible{box-shadow:0 0 0 2px #7FE3E8}
+.lpc-track{display:flex;gap:16px;margin:0;padding:6px 2px;list-style:none}
+.lpc-track li{flex:0 0 calc((100% - 32px) / 3);aspect-ratio:16/9;border-radius:10px;overflow:hidden;background:#081114;box-shadow:0 0 0 1px rgba(127,227,232,.28),0 0 22px -8px rgba(31,160,174,.6)}
+.lpc-track img{display:block;width:100%;height:100%;object-fit:cover;transition:transform .5s ease}
+.lpc-track li:hover img{transform:scale(1.04)}
+.lpc-btn{position:absolute;top:50%;z-index:2;display:grid;place-items:center;width:44px;height:44px;margin-top:-22px;padding:0;border-radius:50%;border:1px solid rgba(127,227,232,.55);background:rgba(8,17,20,.82);color:#7FE3E8;cursor:pointer;box-shadow:0 0 18px -4px rgba(31,160,174,.7);transition:background .2s,color .2s,border-color .2s}
+.lpc-btn:hover,.lpc-btn:focus-visible{background:#F6DA6B;border-color:#F6DA6B;color:#081114;outline:none}
+.lpc-btn.prev{left:-14px}.lpc-btn.next{right:-14px}
+@media (max-width:760px){.lpc-track li{flex-basis:78%}.lpc-btn.prev{left:4px}.lpc-btn.next{right:4px}}
+@media (prefers-reduced-motion:reduce){.lpc-track li[aria-hidden]{display:none}}
 </style>
 </head>
 <body>
@@ -750,50 +792,59 @@ html{scroll-behavior:smooth;scroll-padding-top:76px}
     <div class="lc-inner">
       <div class="launch-band">
         <div>
-          <h1 id="launch-h" class="holo-title">Global Launch</h1>
-          <p class="launch-when">Bangkok · Tuesday 1 December 2026</p>
+          <h1 id="launch-h" class="holo-title">The Lab launched in Bangkok on 1 December</h1>
           <p class="launch-sub">InterContinental Bangkok, co-hosted with the Global Digital Health Forum.</p>
-          <p class="launch-mail">Enquiries: <a href="mailto:globaledgeailab@lums.edu.pk">globaledgeailab@lums.edu.pk</a></p>
-        </div>
-        <div>
-          <div class="countdown" id="countdown" aria-live="polite">
-          <div><b id="cd-d">–</b><small>Days</small></div>
-          <div><b id="cd-h">–</b><small>Hours</small></div>
-          <div><b id="cd-m">–</b><small>Minutes</small></div>
-        </div>
-        <p class="cd-note" id="cd-note">until the launch opens (Bangkok time)</p>
         </div>
       </div>
-
+    
       <div class="launch-more-panel" id="launch-details">
-          <figure class="launch-kv"><img loading="lazy" decoding="async" src="images/launch-kv.jpg" alt="Global Edge AI Lab Launch 2026 key visual, with the LUMS, Gates Foundation and Global Edge AI Lab logos"></figure>
-          <div>
-            <h3>Launch details</h3>
-            <p>The launch takes place at the InterContinental Bangkok, co-hosted with the <a href="https://www.gdhf.digital/" target="_blank" rel="noopener">Global Digital Health Forum</a>.</p>
-            <p>The launch will help shape the testbed, the device cohort and the certification protocol, giving the partners and communities the Lab is meant to serve a voice in how it is built.</p>
-          </div>
-          <div>
-            <h3>Date and venue</h3>
-            <ol class="timeline">
-              <li><span class="d">Tuesday 1 December 2026</span><p>Global Edge AI Lab launch, InterContinental Bangkok</p></li>
-            </ol>
-          </div>
-          <div class="agenda">
-            <h3>Agenda</h3>
-            <p class="agenda-intro">A morning introducing the Lab, followed by an afternoon of facilitated discussion on what it should build first. All times are Bangkok time (ICT, UTC+7).</p>
-            <ol class="agenda-list">
-              <li><time>09:00–09:40</time><div><b>Opening remarks</b><span class="ag-who">Dr. Maryam Mustafa and the Gates Foundation</span></div></li>
-              <li><time>09:40–10:45</time><div><b>The lab as one system</b><span class="ag-who">Edge AI Lab leads</span><p>How a model moves through the lab, from submission and device testing to optimization, certification and field pilots.</p></div></li>
-              <li><time>11:10–11:40</time><div><b>Use cases: the pipeline in practice</b><span class="ag-who">Health and education use-case leads</span><p>Pregnancy risk stratification and on-device reading fluency assessment, walked through the lab step by step.</p></div></li>
-              <li><time>11:40–12:40</time><div><b>Nodes and use cases</b><span class="ag-who">African AI Hubs: Rwanda, Nigeria and Senegal</span><p>Each hub presents its priority use cases and where the lab can support them.</p></div></li>
-              <li><time>14:10–15:40</time><div><b>Discussion groups: “How would this serve you?”</b><span class="ag-who">Three facilitated groups in parallel</span><p>Participants choose a group at registration.</p><ul class="ag-groups"><li><em>Group A</em>Implementers and system owners</li><li><em>Group B</em>AI developers in low- and middle-income countries</li><li><em>Group C</em>Device and connectivity partners</li></ul></div></li>
-              <li><time>16:10–16:40</time><div><b>Live synthesis</b><span class="ag-who">Group facilitators and Dr. Maryam Mustafa</span><p>Key points from each group, feeding into the lab’s Year 1 roadmap.</p></div></li>
-              <li><time>16:40–17:10</time><div><b>Closing: what happens to this feedback</b><span class="ag-who">Dr. Maryam Mustafa and the Gates Foundation</span><p>How the day’s input will be used and how participants can stay involved.</p></div></li>
-                               <li><time>17:25–17:40</time><div><b>Cultural performance</b><span class="ag-who">Traditional Thai drums</span></div></li>
-            </ol>
+          <figure class="lp-carousel" aria-label="Photos from the launch" id="lpc">
+            <div class="lpc-view" id="lpc-view" tabindex="0" aria-label="Launch photos, scroll sideways">
+              <ul class="lpc-track">
+              <li><img src="images/launch/photo-01.jpg" alt="Launch participants gathered for a group photo in Bangkok"></li>
+              <li><img src="images/launch/photo-02.jpg" alt="The ballroom during a session at the launch"></li>
+              <li><img src="images/launch/photo-03.jpg" alt="Lab faculty at the launch backdrop"></li>
+              <li><img src="images/launch/photo-04.jpg" alt="Participants in a table discussion" loading="lazy"></li>
+              <li><img src="images/launch/photo-05.jpg" alt="A speaker addressing the launch" loading="lazy"></li>
+              <li><img src="images/launch/photo-06.jpg" alt="Traditional Thai drummers with guests at the launch backdrop" loading="lazy"></li>
+              <li><img src="images/launch/photo-07.jpg" alt="Guests networking over refreshments" loading="lazy"></li>
+              <li><img src="images/launch/photo-08.jpg" alt="Participants seated at round tables in the ballroom" loading="lazy"></li>
+              <li><img src="images/launch/photo-09.jpg" alt="A presentation summarising the Lab’s testbed" loading="lazy"></li>
+              <li><img src="images/launch/photo-10.jpg" alt="Participants at their tables during a presentation on low-cost phones" loading="lazy"></li>
+              <li><img src="images/launch/photo-11.jpg" alt="A speaker addressing a roundtable discussion" loading="lazy"></li>
+              <li aria-hidden="true"><img src="images/launch/photo-01.jpg" alt="" loading="lazy"></li>
+              <li aria-hidden="true"><img src="images/launch/photo-02.jpg" alt="" loading="lazy"></li>
+              <li aria-hidden="true"><img src="images/launch/photo-03.jpg" alt="" loading="lazy"></li>
+              <li aria-hidden="true"><img src="images/launch/photo-04.jpg" alt="" loading="lazy"></li>
+              <li aria-hidden="true"><img src="images/launch/photo-05.jpg" alt="" loading="lazy"></li>
+              <li aria-hidden="true"><img src="images/launch/photo-06.jpg" alt="" loading="lazy"></li>
+              <li aria-hidden="true"><img src="images/launch/photo-07.jpg" alt="" loading="lazy"></li>
+              <li aria-hidden="true"><img src="images/launch/photo-08.jpg" alt="" loading="lazy"></li>
+              <li aria-hidden="true"><img src="images/launch/photo-09.jpg" alt="" loading="lazy"></li>
+              <li aria-hidden="true"><img src="images/launch/photo-10.jpg" alt="" loading="lazy"></li>
+              <li aria-hidden="true"><img src="images/launch/photo-11.jpg" alt="" loading="lazy"></li>
+              </ul>
+            </div>
+            <button type="button" class="lpc-btn prev" aria-label="Previous photos"><svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path d="M15 5l-7 7 7 7" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+            <button type="button" class="lpc-btn next" aria-label="Next photos"><svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path d="M9 5l7 7-7 7" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+          </figure>
+          <div class="lp-story">
+            <p>AI is transforming the world, yet its most promising tools remain out of reach where internet is unreliable, electricity is unstable and affordable phones have little computing power. 2.2 billion people remain offline, most of them in low- and middle-income countries.</p>
+            <p>The Global Edge AI Lab at LUMS aims to close this gap. This first-of-its-kind initiative will test and optimise AI models for the conditions frontline health workers and educators face.</p>
+            <p>The Lab launched on December 1 in Bangkok with over 100 researchers, funders, industry leaders and implementers. Dr. Nitchanund Tantisirivit, Deputy Director of the Bureau of Digital Health at Thailand’s Ministry of Public Health, joined, and Africa AI Hub leads from Rwanda, Nigeria and Senegal presented their priority use cases.</p>
+            <p class="lp-lead">Over three days:</p>
+            <ul class="lp-list">
+              <li>Partners asked what happens when health AI runs offline with no one checking its answers. Users can take tools beyond their intended purpose, shared phones can expose private data, and updates can change a model’s accuracy without anyone noticing.</li>
+              <li>The Lab aims to catch these risks early by testing how models behave in real field conditions before they reach users: with no network, low memory, weak batteries, power cuts and intense heat, and in local languages spoken with real accents and background noise.</li>
+              <li>The Lab will test models across a spectrum of low- to high-end phones, focusing on the low-cost and worn-out phones most people use, down to basic phones.</li>
+              <li>The results will also help governments understand which devices to procure for their health and education workers to run AI at the edge.</li>
+              <li>Edge Fellows from each hub will work with the Lab at LUMS, and local universities and students will be invited to contribute through competitions in which teams submit localized edge models.</li>
+            </ul>
+            <p>Led by Dr. Maryam Mustafa, Director and Principal Investigator, the Lab brings together an interdisciplinary team of Co-Principal Investigators: Dr. Naveed Bhatti, Dr. Zubair Khalid, Dr. Farah Nadeem, Dr. Agha Ali Raza, Dr. Muhammad Ali Siddiqi and Dr. Murtaza Taj, with expertise across education, computer science and engineering at LUMS.</p>
+            <p>A proud first for Pakistan, with a Pakistani university anchoring a South–South network and partner nodes in Africa testing AI for their own devices, languages and health and education systems.</p>
           </div>
         </div>
-
+      
     </div>
     </div>
 
@@ -841,7 +892,7 @@ html{scroll-behavior:smooth;scroll-padding-top:76px}
   </div>
 </footer>
 </div>
-<script>window.REVEAL_SEL=".agenda";</script>
+<script>window.REVEAL_SEL=".lp-story";</script>
 <script>
 (function(){
   var mm=function(q){return window.matchMedia?window.matchMedia(q).matches:false;};
@@ -871,6 +922,28 @@ html{scroll-behavior:smooth;scroll-padding-top:76px}
     if(el.parentElement&&el.parentElement.closest('.reveal'))return;
     var i=Array.prototype.indexOf.call(el.parentElement.children,el);
     el.style.transitionDelay=((i%4)*160)+'ms';el.classList.add('reveal');io.observe(el);});
+})();
+</script>
+<script>
+// Launch photo carousel: continuous glide, arrows step one photo, pause on hover
+(function(){
+  var fig=document.getElementById('lpc'), v=document.getElementById('lpc-view'); if(!fig||!v) return;
+  var reduce=window.matchMedia&&window.matchMedia('(prefers-reduced-motion: reduce)').matches, hold=false, busy=0;
+  function half(){return (v.scrollWidth-4)/2+8;}
+  function step(dir){var li=v.querySelector('li'),st=li?li.getBoundingClientRect().width+16:v.clientWidth,h=half();
+    if(!reduce){if(dir<0&&v.scrollLeft<st)v.scrollLeft+=h;if(dir>0&&v.scrollLeft>=h-st)v.scrollLeft-=h;}
+    busy=Date.now()+800;v.scrollBy({left:dir*st,behavior:'smooth'});}
+  fig.querySelector('.lpc-btn.prev').addEventListener('click',function(){step(-1);});
+  fig.querySelector('.lpc-btn.next').addEventListener('click',function(){step(1);});
+  fig.addEventListener('mouseenter',function(){hold=true;});
+  fig.addEventListener('mouseleave',function(){hold=false;});
+  if(reduce) return;
+  var last=0,acc=0;
+  function tick(t){var dt=last?Math.min(t-last,50):0;last=t;
+    if(!hold&&!document.hidden&&Date.now()>busy){acc+=dt*0.035;if(acc>=1){var n=Math.floor(acc);acc-=n;v.scrollLeft+=n;}
+      var h=half();if(h>8&&v.scrollLeft>=h)v.scrollLeft-=h;}
+    requestAnimationFrame(tick);}
+  requestAnimationFrame(tick);
 })();
 </script>
 </body>
